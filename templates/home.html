@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Log Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1>Activity Event Log</h1>
+            <p class="subtitle">Keep track of your events, timestamped automatically.</p>
+        </header>
+
+        <!-- Form Card Section -->
+        <section class="card form-card">
+            <h2>Add New Event</h2>
+            <form method="POST" class="event-form">
+                <div class="input-group">
+                    <label for="eventBox">Event Description</label>
+                    <input 
+                        type="text" 
+                        name="eventBox" 
+                        id="eventBox" 
+                        placeholder="e.g., Deployed new Flask database migration..." 
+                        required 
+                        autocomplete="off"
+                    />
+                </div>
+                <button type="submit" class="btn-primary">Add Event</button>
+            </form>
+        </section>
+
+        <!-- Event List Table/Card Section -->
+        <section class="card list-card">
+            <h2>Logged Events</h2>
+            {% if eventsList %}
+                <div class="table-wrapper">
+                    <table class="event-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Timestamp</th>
+                                <th>Event Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in eventsList %}
+                            <tr>
+                                <td class="id-cell">#{{ row.id }}</td>
+                                <td class="date-cell">{{ row.date }}</td>
+                                <td class="event-cell">{{ row.event }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>No events logged yet. Add your first event above!</p>
+                </div>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>
